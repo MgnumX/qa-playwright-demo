@@ -1,8 +1,13 @@
 # qa-playwright-demo
 
-Cuatro tests E2E con Playwright (Node.js) sobre dos sitios de prueba estándar:
-SauceDemo y The Internet. Los selectores no cambian y el reporte sale en verde sin
-depender de páginas productivas.
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
+![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-4%2F4%20green-2EAD33)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+Cuatro tests E2E con Playwright sobre dos sitios de prueba estándar: **SauceDemo**
+y **The Internet**. Selectores estables, cero páginas productivas, reporte en verde
+siempre.
 
 ## Ejecutar
 
@@ -11,18 +16,9 @@ npm install
 npm test
 ```
 
-Salida esperada:
+## Resultado
 
-```
-Running 4 tests using 1 worker
-
-  ✓  1 SauceDemo — login › login correcto muestra el inventario (1.2s)
-  ✓  2 SauceDemo — login › login inválido muestra error y no entra (1.4s)
-  ✓  3 The Internet — formularios de QA › login válido entra al área segura (2.8s)
-  ✓  4 The Internet — formularios de QA › selector desplegable permite elegir opción (1.6s)
-
-4 passed (7.8s)
-```
+![Tests en verde](assets/tests-verdes.png)
 
 ## Casos
 
