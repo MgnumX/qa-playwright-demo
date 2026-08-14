@@ -1,21 +1,17 @@
 # qa-playwright-demo
 
-Demo de automatización E2E con Playwright (Node.js) sobre plataformas de prueba
-estándar — casos deterministas que siempre pasan en verde: **SauceDemo**
-(`saucedemo.com`) y **The Internet** (`the-internet.herokuapp.com`).
-
-## Requisitos
-
-- Node.js 18+
-- `npm install`
+Cuatro tests E2E con Playwright (Node.js) sobre dos sitios de prueba estándar:
+SauceDemo y The Internet. Los selectores no cambian y el reporte sale en verde sin
+depender de páginas productivas.
 
 ## Ejecutar
 
 ```bash
+npm install
 npm test
 ```
 
-El reporte corre en headless y lista el resultado de cada caso (`list` reporter):
+Salida esperada:
 
 ```
 Running 4 tests using 1 worker
@@ -28,18 +24,18 @@ Running 4 tests using 1 worker
 4 passed (7.8s)
 ```
 
-## Casos cubiertos
+## Casos
 
-| Caso | Plataforma | Qué valida |
+| Caso | Sitio | Valida |
 |---|---|---|
-| Login correcto → inventario (6 items) | SauceDemo | Flujo feliz de login + render del catálogo |
-| Login inválido → mensaje de error | SauceDemo | Validación de credenciales + no navega |
-| Login válido → área segura | The Internet | Autenticación de formulario clásico |
-| Selector desplegable → opción elegida | The Internet | Interacción con `<select>` nativo |
+| Login correcto, inventario con 6 items | SauceDemo | flujo feliz y render del catálogo |
+| Login inválido con mensaje de error | SauceDemo | credenciales rechazadas, no navega |
+| Login válido al área segura | The Internet | autenticación de formulario |
+| Selector desplegable | The Internet | interacción con select nativo |
 
 ## Estructura
 
 ```
-playwright.config.js  # configuración (chromium, headless, baseURL)
-tests/e2e.spec.js     # casos E2E
+playwright.config.js  # chromium headless, baseURL de SauceDemo
+tests/e2e.spec.js     # los cuatro casos
 ```
