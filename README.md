@@ -1,37 +1,37 @@
 # qa-playwright-demo
 
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)
-![Node](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-4%2F4%20green-2EAD33)
-![License](https://img.shields.io/badge/license-MIT-blue)
+Deterministic Playwright E2E test suite verifying login flows, invalid-credential error states, and native select controls across two public QA sandboxes (**SauceDemo** and **The Internet**).
 
-Cuatro tests E2E con Playwright sobre dos sitios de prueba estándar: **SauceDemo**
-y **The Internet**. Selectores estables, cero páginas productivas, reporte en verde
-siempre.
+[![E2E](https://github.com/MgnumX/qa-playwright-demo/actions/workflows/e2e.yml/badge.svg)](https://github.com/MgnumX/qa-playwright-demo/actions/workflows/e2e.yml)
 
-## Ejecutar
+**Portfolio lab:** [mgnumx.github.io/lab](https://mgnumx.github.io/lab/)
+
+## Run
+
+Requires Node.js 18+:
 
 ```bash
-npm install
+npm ci
+npx playwright install chromium
 npm test
 ```
 
-## Resultado
+![Playwright test output showing 4 passing E2E specs](assets/tests-verdes.png)
 
-![Tests en verde](assets/tests-verdes.png)
+## Test cases
 
-## Casos
+| Spec | Target | Verifies |
+| --- | --- | --- |
+| Valid login, 6-item inventory | SauceDemo | Happy-path authentication and catalog render |
+| Invalid login error message | SauceDemo | Rejected credentials stay on login view |
+| Secure area authentication | The Internet | Form submission and session state |
+| Native dropdown selection | The Internet | Native `<select>` value change |
 
-| Caso | Sitio | Valida |
-|---|---|---|
-| Login correcto, inventario con 6 items | SauceDemo | flujo feliz y render del catálogo |
-| Login inválido con mensaje de error | SauceDemo | credenciales rechazadas, no navega |
-| Login válido al área segura | The Internet | autenticación de formulario |
-| Selector desplegable | The Internet | interacción con select nativo |
+## Files
 
-## Estructura
+- `playwright.config.js` — headless Chromium configuration
+- `tests/e2e.spec.js` — the four E2E specs
 
-```
-playwright.config.js  # chromium headless, baseURL de SauceDemo
-tests/e2e.spec.js     # los cuatro casos
-```
+## License
+
+MIT — see [LICENSE](LICENSE).
